@@ -1084,36 +1084,22 @@
     #photo .flower-sub { color:#d9c3d2; }
     #photo .memory-hanger { display:none; }
     #photo .memory-frame {
-      padding:22px 16px 18px;border:0;border-radius:12px;
-      background:#101015;
-      box-shadow:0 28px 80px #000c,inset 0 0 0 1px #f7d08a22;
+      padding:12px;border:8px solid #c79a78;border-radius:8px;
+      background:#fff7ea;
+      box-shadow:0 22px 65px #0009,inset 0 0 0 2px #fff;
       transform:none;
     }
-    #photo .memory-frame::before {
-      content:"";position:absolute;z-index:5;left:-2%;right:-2%;top:13px;height:2px;
-      border-radius:50%;background:#f7d08a;
-      box-shadow:0 0 8px #f7d08a,0 0 18px #f7d08a88;
-      transform:rotate(-1deg);
-    }
-    #photo .memory-frame::after {
-      content:"★     ✦     ★     ✦     ★     ✦     ★";
-      top:-23px;height:22px;color:#ffe6a2;
-      font-size:13px;letter-spacing:clamp(8px,5vw,52px);
-      text-shadow:0 0 8px #ffd978,0 0 18px #f7b96a;
-    }
+    #photo .memory-frame::before,#photo .memory-frame::after { display:none; }
     #photo .memory-wall {
-      grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 12px;
-      padding:28px 10px 14px;border:0;background:transparent;
+      grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
+      padding:12px;border:1px solid #d9c4ad;background:#fff;
     }
     #photo .memory-tile {
-      aspect-ratio:1.18;grid-template-rows:minmax(0,1fr);
-      padding:7px 7px 9px;border:1px solid #fff;border-radius:2px;
-      background:#fdf8ea;box-shadow:0 8px 18px #000b;
+      aspect-ratio:1;grid-template-rows:minmax(0,1fr);
+      padding:5px;border:1px solid #d8c3ad;border-radius:3px;
+      background:#fff;box-shadow:0 5px 14px #0006;
     }
-    #photo .memory-tile::before {
-      top:-30px;height:30px;background:#e9d09a;
-      box-shadow:0 0 5px #f7d08a88;
-    }
+    #photo .memory-tile::before { display:none; }
     #photo .memory-tile:nth-child(3n+1) { transform:rotate(-3deg); }
     #photo .memory-tile:nth-child(3n+2) { transform:rotate(2deg); }
     #photo .memory-tile:nth-child(3n) { transform:rotate(-1deg); }
@@ -1121,7 +1107,10 @@
       transform:translateY(-6px) rotate(0) scale(1.04);
       box-shadow:0 14px 30px #000d,0 0 22px #f7d08a55;
     }
-    #photo .memory-tile span:not(.photo-placeholder) { color:#563044;font-size:.68rem; }
+    #photo .memory-tile img,#photo .memory-tile video {
+      display:block;width:100%;height:100%;min-height:0;
+      object-fit:cover;object-position:center;background:#eadfd3;
+    }
     #photo.entering .memory-frame { animation:photo-frame-arrive .85s cubic-bezier(.2,.8,.2,1) both; }
     @keyframes photo-frame-arrive {
       from { opacity:0;transform:translateY(28px) scale(.94); }
@@ -1801,18 +1790,18 @@
       letterTextBengali: "প্রিয় বড় বন্ধু,\n\nতোমার পাশে থাকা, মন দিয়ে শোনা আর সময়মতো একটু বকা—সবকিছুই আমার কাছে খুব আপন। ব্যস্ত দিনের মাঝেও তোমার একটা কথা মনটা হালকা করে দেয়।\n\nতোমার নতুন বছরটা হোক হাসি, শান্তি আর তোমার প্রাপ্য সব সুন্দর মুহূর্তে ভরা। তুমি যেমন, ঠিক তেমনভাবেই থেকো—অনেকের দিনকে সুন্দর করে তোলো। শুভ জন্মদিন। 💛",
       // [EDIT PHOTO URLs HERE]
       photos: [
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM.jpeg", caption: "A favorite little moment together 💗", note:"Somehow even ordinary days turn into stories with you.", date:"A memory worth keeping" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(3).jpeg", caption: "Partner in crime, always ✨", note:"You are always the boss. I have accepted my role.", date:"One of our many adventures" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(2).jpeg", caption: "More laughs, more memories 🎈", note:"The best plans are the ones where we just show up for each other.", date:"A little while ago, forever ago" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(1).jpeg", caption: "The best kind of company", note:"Good company has a way of making every place feel like home.", date:"A sunny afternoon" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.29%20PM.jpeg", caption: "A day made for celebrating", note:"You deserve a little celebration in every season.", date:"A day full of smiles" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.29%20PM%20(1).jpeg", caption: "Another little piece of us", note:"Every memory with you feels like a gift.", date:"A favorite moment" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM.jpeg", caption: "Our smile, our story", note:"The kind of moment I want to remember forever.", date:"A day to smile about" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM%20(2).jpeg", caption: "Always a good time together", note:"No matter where we are, being with you feels easy.", date:"A happy little memory" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM%20(1).jpeg", caption: "You make ordinary days special", note:"Thank you for all the laughter and the quiet moments too.", date:"One for the memory book" },
-        { src: "image/WhatsApp%20Image%202026-12-11%20at%206.10.32%20PM.jpeg", caption: "The sweetest memory", note:"A little snapshot of a friendship I treasure.", date:"A moment I keep close" }
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM.jpeg", caption: "A favorite little moment together 💗", note:"Somehow even ordinary days turn into stories with you.", date:"A memory worth keeping" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(3).jpeg", caption: "Partner in crime, always ✨", note:"You are always the boss. I have accepted my role.", date:"One of our many adventures" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(2).jpeg", caption: "More laughs, more memories 🎈", note:"The best plans are the ones where we just show up for each other.", date:"A little while ago, forever ago" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM%20(1).jpeg", caption: "The best kind of company", note:"Good company has a way of making every place feel like home.", date:"A sunny afternoon" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.29%20PM.jpeg", caption: "A day made for celebrating", note:"You deserve a little celebration in every season.", date:"A day full of smiles" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.29%20PM%20(1).jpeg", caption: "Another little piece of us", note:"Every memory with you feels like a gift.", date:"A favorite moment" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM.jpeg", caption: "Our smile, our story", note:"The kind of moment I want to remember forever.", date:"A day to smile about" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM%20(2).jpeg", caption: "Always a good time together", note:"No matter where we are, being with you feels easy.", date:"A happy little memory" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.31%20PM%20(1).jpeg", caption: "You make ordinary days special", note:"Thank you for all the laughter and the quiet moments too.", date:"One for the memory book" },
+        { src: "WhatsApp%20Image%202026-12-11%20at%206.10.32%20PM.jpeg", caption: "The sweetest memory", note:"A little snapshot of a friendship I treasure.", date:"A moment I keep close" }
       ],
-      videoSrc: "image/WhatsApp%20Video%202026-12-11%20at%206.10.29%20PM.mp4",
+      videoSrc: "WhatsApp%20Video%202026-12-11%20at%206.10.29%20PM.mp4",
       // [EDIT FLOWER NOTES HERE]
       flowerNotes: [
         "For the smile that can brighten even the quietest day.",
@@ -1824,7 +1813,7 @@
       handle: "A little keepsake, made just for you",
       // [EDIT MUSIC MP3 URL HERE]; if empty, the page plays its own gentle synthesized instrumental.
       musicSrc: "",
-      moonPhotoSrc: "image/WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM.jpeg"
+      moonPhotoSrc: "WhatsApp%20Image%202026-12-11%20at%206.10.30%20PM.jpeg"
     };
 
     const sceneIds = ["gate", "hub", "bouquet", "photo", "birthday", "slice", "letter", "final"];
@@ -1954,9 +1943,11 @@
         tile.dataset.memoryIndex = String(index);
         tile.setAttribute("aria-label", "Open memory " + (index + 1) + ": " + (photo.caption || photo.date || "Birthday memory"));
         const image = document.createElement("img");
-        image.src = photo.src;
         image.alt = photo.caption || ("Birthday memory " + (index + 1));
-        image.loading = "lazy";
+        image.loading = "eager";
+        image.decoding = "async";
+        image.draggable = false;
+        image.addEventListener("load", () => tile.classList.add("media-loaded"), { once: true });
         image.addEventListener("error", () => {
           image.remove();
           const placeholder = document.createElement("span");
@@ -1964,6 +1955,7 @@
           placeholder.textContent = "Your photo ♡";
           tile.insertBefore(placeholder, tile.firstChild);
         }, { once: true });
+        image.src = photo.src;
         tile.append(image);
         wall.append(tile);
       });
@@ -1977,6 +1969,7 @@
       video.muted = true;
       video.playsInline = true;
       video.preload = "metadata";
+      video.draggable = false;
       video.setAttribute("aria-hidden", "true");
       videoTile.append(video);
       wall.append(videoTile);
@@ -2591,4 +2584,3 @@
   </script>
 </body>
 </html>
-
